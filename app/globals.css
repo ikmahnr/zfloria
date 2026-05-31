@@ -1,26 +1,33 @@
-@import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* Aturan dasar */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+  /* Kursor Pita */
+  cursor: url('https://cdn-icons-png.flaticon.com/32/4392/4392461.png'), auto;
+}
+
+/* Animasi Bunga Melayang */
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(10deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+.floating-flower {
+  animation: float 4s ease-in-out infinite;
+  display: inline-block;
+}
+
+/* Animasi Twinkle untuk Header */
+@keyframes twinkle {
+  0% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.8; }
+}
+
+/* Animasi Tombol Pulse */
+@keyframes pulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(216, 27, 96, 0.4); }
+  70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(216, 27, 96, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(216, 27, 96, 0); }
 }
